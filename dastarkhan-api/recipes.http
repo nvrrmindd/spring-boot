@@ -1,0 +1,76 @@
+@host = http://localhost:8080
+
+GET {{host}}/api/recipes
+
+### один рецепт
+GET {{host}}/api/recipes/1
+
+### создать рецепт
+POST {{host}}/api/recipes
+Content-Type: application/json
+
+{
+  "title": "Курт",
+  "author": "Нурик из общаги",
+  "description": "Солёный, твёрдый, спасает в 3 ночи перед экзаменом",
+  "cookingMinutes": 720,
+  "servings": 4
+}
+
+### обновить рецепт
+PUT {{host}}/api/recipes/1
+Content-Type: application/json
+
+{
+  "title": "Баурсаки апашки",
+  "author": "Зауре",
+  "description": "внуки одобрили",
+  "cookingMinutes": 80,
+  "servings": 12
+}
+
+### удалить рецепт
+DELETE {{host}}/api/recipes/3
+
+### нет рецепта
+GET {{host}}/api/recipes/999
+
+### алидация не прошла
+POST {{host}}/api/recipes
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "",
+  "cookingMinutes": 0,
+  "servings": 500
+}
+
+### кривой жсон
+POST {{host}}/api/recipes
+Content-Type: application/json
+
+{ "title": "Шелпек", "author": 
+
+### id не число
+GET {{host}}/api/recipes/beshbarmak
+
+### обновить несуществующий
+PUT {{host}}/api/recipes/999
+Content-Type: application/json
+
+{
+  "title": "Призрачный плов",
+  "author": "Неизвестный повар",
+  "cookingMinutes": 60,
+  "servings": 2
+}
+
+### удалить несуществующий
+DELETE {{host}}/api/recipes/999
+
+### несуществующий адрес
+GET {{host}}/api/plov
+
+### неподдерживаемый метод
+PATCH {{host}}/api/recipes/1

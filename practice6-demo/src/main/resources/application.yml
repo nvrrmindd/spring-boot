@@ -1,0 +1,7 @@
+server:
+  port: 8081
+
+external:
+  url: https://api.github.com/zen
+  connect-timeout: 2000
+  read-timeout: 2000

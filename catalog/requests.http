@@ -1,0 +1,31 @@
+### read product 1
+GET http://localhost:8080/api/products/1
+
+### update product 1 @CacheEvict removes it from cache
+PUT http://localhost:8080/api/products/1
+Content-Type: application/json
+
+{
+  "name": "MacBook Air M4",
+  "category": "Laptops",
+  "price": 599990
+}
+
+### read product 1 again  SQL again (cache was evicted), new data
+GET http://localhost:8080/api/products/1
+
+### not cached endpoint
+GET http://localhost:8080/api/products
+
+### error case
+GET http://localhost:8080/api/products/999
+
+### create
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "name": "iPad Air",
+  "category": "Tablets",
+  "price": 329990
+}
