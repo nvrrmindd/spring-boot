@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16
+    container_name: practice8-db
+    environment:
+      POSTGRES_DB: practice8
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d practice8"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: practice8-app
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/practice8
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    ports:
+      - "8088:8088"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
