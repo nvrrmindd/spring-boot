@@ -22,7 +22,7 @@ public class ExchangeRateClient {
         this.url = url;
     }
 
-    @Retry(name = "rateApi", fallbackMethod = "fallback"
+    @Retry(name = "rateApi", fallbackMethod = "fallback")
     @CircuitBreaker(name = "rateApi")
     public Map<String, Object> getUsdToKzt() {
         log.info("Calling external rate API");
